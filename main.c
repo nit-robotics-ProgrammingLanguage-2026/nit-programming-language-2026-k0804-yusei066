@@ -1,3 +1,21 @@
 #include <stdio.h>
-void g(int *p,int *q){int t=*p,r=0;while(t>0){r=(r<<1)|(t&1);t>>=1;}*q=r;}
-int main(void){int n,m;scanf("%d",&n);if(n<=0){printf("NG");return 0;}g(&n,&m);printf("%d,%d",n,m);return 0;}
+
+void reverse_bits(int *nyuuryoku,int *shutsuryoku)/* プロトタイプ宣言: 入力値(in)の2進数ビット列を左右反転させ、結果(out)に格納する */
+{
+    int temp=*nyuuryoku,reversed=0;
+    while(temp>0)
+    {reversed=(reversed<<1)|(temp&1);temp>>=1;
+    }*shutsuryoku=reversed;
+}
+int main(void)
+{
+    int in,out;
+
+    scanf("%d",&in);
+    
+    if(in<=0){printf("NG");
+        return 0;
+    }reverse_bits(&in,&out);
+    printf("%d,%d",in,out);  /* 元の数値と反転後の数値をカンマ区切りで表示 */
+    return 0;
+}
